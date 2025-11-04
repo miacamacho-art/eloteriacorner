@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Corner — A la vuelta de la esquina</title>
+  <meta name="description" content="Elotería Corner — Antojos de elote preparados al momento. A la vuelta de la esquina. Menú, pedidos y contacto." />
+  <!-- Paleta: amarillo maíz, verde pastel, marrón oscuro -->
+  <style>
+    :root{
+      --corn-yellow:#F6C94C;
+      --maize:#F2B705;
+      --green:#2E8B57;
+      --brown:#3B2F2F;
+      --muted:#6B6B6B;
+      --card-bg:#fffaf0;
+      --radius:12px;
+      --maxw:1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#fff 0%, #fffaf6 100%);color:var(--brown);line-height:1.45}
+    .container{max-width:var(--maxw);margin:0 auto;padding:20px;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+    .logo svg{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--corn-yellow),var(--maize));padding:8px;box-shadow:0 6px 14px rgba(0,0,0,0.08)}
+    .logo h1{font-size:20px;margin:0;line-height:1}
+    .slogan{font-size:12px;color:var(--muted);margin-top:2px}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--brown);text-decoration:none;padding:8px 10px;border-radius:8px}
+    nav a:hover{background:#fff3cf}
+    .search{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #fde6a8;padding:6px 8px;border-radius:10px}
+    .search input{border:0;outline:0;background:transparent;width:180px}
+    .cta{background:var(--green);color:white;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:30px 0}
+    .hero-card{background:linear-gradient(180deg,#fffef7,#fffaf0);padding:28px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+    .hero h2{margin:0 0 8px;font-size:28px}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .hero .buttons{display:flex;gap:12px}
+    /* Products grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+    .card{background:var(--card-bg);padding:14px;border-radius:12px;border:1px solid rgba(0,0,0,0.03)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .price{font-weight:700;color:var(--brown)}
+    .btn-small{padding:8px 10px;background:var(--maize);border-radius:8px;border:0;cursor:pointer}
+    /* About */
+    .about{display:flex;gap:18px;align-items:center;padding:22px 0}
+    .about img{width:320px;border-radius:12px}
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:18px;margin-top:18px}
+    iframe{width:100%;height:260px;border:0;border-radius:12px}
+    footer{margin-top:36px;padding:24px 0;border-top:1px solid rgba(0,0,0,0.04)}
+    .footer-flex{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .social a{margin-right:8px;text-decoration:none}
+    /* Mini cart */
+    .cart-float{position:fixed;right:18px;bottom:18px;background:var(--brown);color:white;padding:12px 14px;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,0.18);cursor:pointer}
+    .cart-panel{position:fixed;right:18px;bottom:72px;width:320px;max-height:70vh;overflow:auto;background:#fff;border-radius:12px;padding:12px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 10px 40px rgba(0,0,0,0.08);display:none}
+    .cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(0,0,0,0.03)}
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr; }
+      .contact-grid{grid-template-columns:1fr;}
+      .about{flex-direction:column}
+      .search input{width:100px}
+    }
+    /* Accessibility focus */
+    a:focus, button:focus, input:focus{outline:3px solid rgba(46,139,87,0.15);outline-offset:3px}
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container" role="document">
+    <!-- HEADER -->
+    <header role="banner" aria-label="Header principal">
+      <div class="brand">
+       <a class="logo" href="#inicio" aria-label="Corner - volver al inicio">
+  <img src="https://img.freepik.com/free-vector/esquites-logo-design-template_23-2150002138.jpg?semt=ais_hybrid&w=740&q=80" alt="Logo o foto del local Corner" width="60" height="60" style="border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+  <div>
+    <h1>Corner</h1>
+    <div class="slogan">a la vuelta de la esquina</div>
+  </div>
+</a>
+      </div>
+
+      <nav role="navigation" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#conocenos">Conócenos</a>
+        <a href="#productos">Productos</a>
+        <a href="#contacto">Contacto</a>
+        <div class="search" role="search" aria-label="Buscar productos">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3B2F2F" d="M9.5 3A6.5 6.5 0 1 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0-2A8.5 8.5 0 1 0 18 9.5 8.5 8.5 0 0 0 9.5 1zM20.7 20.3L15.9 15.6" /></svg>
+          <input id="searchInput" type="search" placeholder="Buscar elotes, toppings..." aria-label="Buscar productos" />
+        </div>
+        <a class="cta" href="#productos">Ordena ahora</a>
+      </nav>
+    </header>
+
+    <!-- HERO / INICIO -->
+    <main id="inicio" role="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-card" role="region" aria-labelledby="hero-title">
+          <h2 id="hero-title">Bienvenido a <strong>Corner</strong></h2>
+          <p>Antojos de elote, esquites y más — preparados al momento. Ven por tu antojo <em>a la vuelta de la esquina</em>.</p>
+          <p class="muted small">Abierto hoy: 10:00 — 22:00</p>
+          <div class="buttons">
+            <a class="cta" href="#productos">Ver menú</a>
+            <a class="btn-small" href="#contacto">Contacto y ubicaciones</a>
+          </div>
+          <hr style="margin:16px 0" />
+          <h3 style="margin:8px 0">Promoción del día</h3>
+          <p class="muted small">Combo esquite + refresco en lata por $65 MXN (solo en tienda)</p>
+        </div>
+
+        <aside aria-label="Imagen destacada" style="padding:8px;">
+          <img src="https://cdn7.kiwilimon.com/articuloimagen/32327/450x450/32488.jpg.webp" alt="Tazón de esquites con esquites, mayonesa y chile" style="width:100%;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.06)" />
+        </aside>
+      </section>
+
+      <!-- CONÓCENOS -->
+      <section id="conocenos" class="about" aria-labelledby="about-title">
+        <div>
+          <h2 id="about-title">Conócenos</h2>
+          <p>Corner nació como un puesto de barrio con la misión de llevar elote callejero de calidad y sabores auténticos a nuestras esquinas. <strong>Misión:</strong> Compartir antojos que acerquen a la comunidad. <strong>Visión:</strong> Ser la elotería más querida de la ciudad. <strong>Valores:</strong> frescura, servicio y calidez.</p>
+          <ul>
+            <li>Ingredientes locales y frescos</li>
+            <li>Recetas tradicionales con un toque moderno</li>
+            <li>Atención rápida y amable</li>
+          </ul>
+          <p class="muted small">Historia breve: Fundada en 2018 por eloteras de corazón.</p>
+        </div>
+        <img src="https://admin.vsd.mx/wp-content/uploads/2023/11/photo_5082600058716793528_y.jpg" alt="Dueños atendiendo un puesto de elotes" />
+      </section>
+
+      <!-- PRODUCTOS / SERVICIOS -->
+      <section id="productos" aria-labelledby="prod-title">
+        <h2 id="prod-title">Productos y precios</h2>
+        <p class="muted small">Catálogo con imágenes, descripción y precio. Añade al carrito para pedir.</p>
+
+        <div class="grid" id="productGrid" aria-live="polite">
+          <!-- Cards generadas por JS -->
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section id="contacto" aria-labelledby="contacto-title" style="padding-top:18px">
+        <h2 id="contacto-title">Contacto y ubicaciones</h2>
+        <div class="contact-grid">
+          <div>
+            <h3>Sucursal Matriz</h3>
+            <p>Av. Principal 123, Col. Centro</p>
+            <p>Tel: <a href="tel:+526641910963">52 6641910963</a> • Mail: <a href="mailto:eloteriacorner@gmail.com">eloteriacorner@gmail.com</a></p>
+            <p class="small muted">Directorio de otras sucursales en <a href="#conocenos">Conócenos</a> (si aplica).</p>
+
+             <!-- Formulario de contacto (envío vía FormSubmit como ejemplo) -->
+            <form id="contactForm" action="https://formsubmit.co/eloteriacorner@gmail.com" method="POST" style="margin-top:12px" aria-label="Formulario de contacto">
+  <!-- Configuraciones ocultas -->
+  <input type="hidden" name="_subject" value="Nuevo mensaje desde la web Corner">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://tusitio.com/gracias.html">
+
+  <!-- Campos visibles -->
+  <label class="small">Nombre
+    <div><input name="name" required placeholder="Tu nombre" style="width:100%;padding:8px;border-radius:8px;border:1px solid #f0d89a"></div>
+  </label>
+
+  <label class="small">Correo electrónico
+    <div><input name="email" type="email" required placeholder="tu@correo.com" style="width:100%;padding:8px;border-radius:8px;border:1px solid #f0d89a"></div>
+  </label>
+
+  <label class="small">Mensaje
+    <div><textarea name="message" rows="4" placeholder="Escribe tu mensaje" style="width:100%;padding:8px;border-radius:8px;border:1px solid #f0d89a"></textarea></div>
+  </label>
+
+  <div style="margin-top:8px">
+    <button type="submit" class="btn-small" style="background:#2E8B57;color:white">Enviar mensaje</button>
+  </div>
+</form>
+
+
+          <!-- Google Maps embed (placeholder coordenadas) -->
+          <div aria-hidden="false">
+            <iframe title="Ubicación Corner" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3763.0!2d-99.133208!3d19.432608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDI1JzU2LjAiTiA5OcKwMDgnMjAuMCJX!5e0!3m2!1ses!2smx!4v1600000000000!5m2!1ses!2smx" allowfullscreen></iframe>
+            <p class="muted small">Mapa con la ubicación de la matriz. Reemplaza las coordenadas por la ubicación real de tu sucursal.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- CART (funcionalidad parcial: carrito en localStorage) -->
+    <div class="cart-panel" id="cartPanel" aria-live="polite" aria-label="Panel del carrito">
+      <h4>Tu carrito</h4>
+      <div id="cartItems"></div>
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+        <div class="small muted">Total: <strong id="cartTotal">$0</strong></div>
+        <div>
+          <button id="clearCart" class="btn-small" style="background:#ddd;color:#222">Vaciar</button>
+          <button id="checkoutBtn" class="btn-small" title="Simulación de checkout">Pagar</button>
+        </div>
+      </div>
+      <p class="muted small" style="margin-top:8px">Nota: El pago y la orden final deben confirmarse en tienda o por teléfono. Integración con pasarela disponible si se usa un CMS/TPV.</p>
+    </div>
+
+    <button class="cart-float" id="cartToggle" aria-expanded="false" aria-controls="cartPanel">Carrito (<span id="cartCount">0</span>)</button>
+
+    <!-- FOOTER -->
+    <footer role="contentinfo">
+      <div class="footer-flex">
+        <div>
+          <strong>Corner</strong>
+          <p class="small muted">A la vuelta de la esquina — Elotes y esquites</p>
+          <p class="small muted">Horario: 10:00 - 22:00</p>
+        </div>
+        <div>
+          <strong>Servicios adicionales</strong>
+          <ul class="small" style="list-style:none;padding:0;margin:6px 0">
+            <li>Seguimiento de órdenes (próximamente)</li>
+            <li>Devoluciones y política de cancelación</li>
+            <li>Formas de pago: efectivo, tarjeta (TPV en sucursal)</li>
+            <li class="small muted">Política de privacidad • Términos y condiciones</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Acerca de</strong>
+          <ul class="small" style="list-style:none;padding:0;margin:6px 0">
+            <li><a href="#conocenos">Quiénes somos</a></li>
+            <li><a href="#productos">Menú</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Síguenos</strong>
+          <div class="social small">
+            <a href="#" aria-label="Instagram">Instagram</a> •
+            <a href="#" aria-label="Facebook">Facebook</a> •
+            <a href="#" aria-label="TikTok">TikTok</a>
+          </div>
+          <div style="margin-top:10px">
+            <!-- Ejemplo de sellos de seguridad / pagos -->
+            <span class="small muted">Pagos seguros</span>
+            <div style="margin-top:6px">
+              <img alt="Visa" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='24'><rect width='40' height='24' fill='%23ececec'/><text x='6' y='16' font-family='Arial' font-size='10' fill='%233b2f2f'>VISA</text></svg>" style="vertical-align:middle;border-radius:4px" />
+              <img alt="Mastercard" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='24'><rect width='40' height='24' fill='%23ececec'/><text x='2' y='16' font-family='Arial' font-size='8' fill='%233b2f2f'>MASTERCARD</text></svg>" style="vertical-align:middle;border-radius:4px;margin-left:6px" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="small muted" style="margin-top:14px">© <span id="year"></span> Corner. Todos los derechos reservados.</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript: productos, búsqueda, carrito, accessible behaviors -->
+  <script>
+    // Datos de productos (puedes reemplazarlos o cargar desde CMS)
+    const products = [
+      { id: 'elote1', name: 'Elote Clasico', desc: 'Elote en vaso con mayonesa, queso y chile', price: 45, img:'https://tb-static.uber.com/prod/image-proc/processed_images/5c87a3c7eb7a6c63a5d2a3873afaabfa/c73ecc27d2a9eaa735b1ee95304ba588.jpeg' },
+      { id: 'esquite1', name: 'Tostielotes', desc: 'Sabritas Tostitos preparadas con elote, mayonesa, queso y chile', price: 80, img:'https://135737526.cdn6.editmysite.com/uploads/1/3/5/7/135737526/JPC6KYSXRN5HFQOSN2OLRPCF.jpeg' },
+      { id: 'elote2', name: 'Elote Asado', desc: 'Elote asado con mantequilla y queso', price: 55, img:'https://salsatabasco.mx/img/recetas/_1200x630_crop_center-center_82_none/elote.jpg?mtime=1519937546' },
+      { id: 'elotemix', name: 'Elote Mix (combo)', desc: 'Elote + Refresco en lata', price: 65, img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwAi2byL8myEPVDmpr4KimutGJP1yHMD9oLFAvMXtjWcU4cPQzCRzTvFNjmLjjULFidow&usqp=CAU' }
+    ];
+
+    // Render productos
+    const grid = document.getElementById('productGrid');
+    function renderProducts(list){
+      grid.innerHTML = '';
+      list.forEach(p=>{
+        const card = document.createElement('article');
+        card.className='card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name} - ${p.desc}" />
+          <h4 style="margin:8px 0 4px">${p.name}</h4>
+          <p class="small muted" style="margin:0 0 8px">${p.desc}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">$${p.price} MXN</div>
+            <div>
+              <button class="btn-small" onclick="addToCart('${p.id}')">Añadir</button>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+    renderProducts(products);
+
+    // Búsqueda simple
+    document.getElementById('searchInput').addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase().trim();
+      if(!q) return renderProducts(products);
+      const filtered = products.filter(p => (p.name + ' ' + p.desc).toLowerCase().includes(q));
+      renderProducts(filtered);
+    });
+
+    // Carrito (localStorage)
+    const cartKey = 'corner_cart_v1';
+    function getCart(){ return JSON.parse(localStorage.getItem(cartKey) || '[]'); }
+    function saveCart(c){ localStorage.setItem(cartKey, JSON.stringify(c)); updateCartUI(); }
+    function addToCart(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return alert('Producto no encontrado');
+      const cart = getCart();
+      const found = cart.find(i=>i.id===id);
+      if(found) found.qty += 1; else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
+      saveCart(cart);
+      // pequeño feedback
+      document.getElementById('cartToggle').animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:220});
+    }
+    function updateCartUI(){
+      const cart = getCart();
+      const count = cart.reduce((s,i)=>s+i.qty,0);
+      document.getElementById('cartCount').textContent = count;
+      const list = document.getElementById('cartItems');
+      list.innerHTML = '';
+      let total=0;
+      cart.forEach(item=>{
+        total += item.qty*item.price;
+        const div = document.createElement('div');
+        div.className='cart-item';
+        div.innerHTML = `<div><strong>${item.name}</strong><div class="small muted">${item.qty} × $${item.price}</div></div>
+          <div style="text-align:right">
+            <div>$${item.qty*item.price}</div>
+            <div style="margin-top:6px">
+              <button onclick="changeQty('${item.id}',-1)" class="small">-</button>
+              <button onclick="changeQty('${item.id}',1)" class="small">+</button>
+            </div>
+          </div>`;
+        list.appendChild(div);
+      });
+      document.getElementById('cartTotal').textContent = '$' + total;
+    }
+    function changeQty(id,delta){
+      const cart = getCart();
+      const idx = cart.findIndex(i=>i.id===id);
+      if(idx<0) return;
+      cart[idx].qty += delta;
+      if(cart[idx].qty<=0) cart.splice(idx,1);
+      saveCart(cart);
+    }
+    document.getElementById('clearCart').addEventListener('click', ()=>{ localStorage.removeItem(cartKey); updateCartUI(); });
+    // Checkout (simulación)
+    document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+      const cart = getCart();
+      if(cart.length===0){ alert('Tu carrito está vacío.'); return; }
+      // En un CMS real: enviar orden al servidor / pasarela / TPV
+      alert('Simulación de checkout: tu pedido se ha registrado localmente. Integra una pasarela para pago real.');
+    });
+
+    // Cart toggle
+    const panel = document.getElementById('cartPanel');
+    const toggle = document.getElementById('cartToggle');
+    toggle.addEventListener('click', ()=>{
+      const shown = panel.style.display === 'block';
+      panel.style.display = shown ? 'none' : 'block';
+      toggle.setAttribute('aria-expanded', String(!shown));
+    });
+
+    // Inicialización
+    updateCartUI();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mejoras: guardar productos en CMS (headless/WordPress) — se puede reemplazar el array 'products' por llamada fetch a API del CMS.
+  </script>
+</body>
+</html>
